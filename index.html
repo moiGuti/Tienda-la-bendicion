@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda La Bendición</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <div class="loader" id="loader">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container header-container">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon"><i class="fas fa-store"></i></div>
+        <div class="logo-text">
+          <h1>Tienda <span>La Bendición</span></h1>
+          <p class="slogan">Todo lo que necesitas en un solo lugar</p>
+        </div>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menú"><i class="fas fa-bars"></i></button>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="#inicio" class="active">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#ofertas">Ofertas</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="hero-slideshow">
+      <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1604712409871-3b13f7a9f1c0?w=1600&q=80')"></div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600&q=80')"></div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=1600&q=80')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-floating">
+        <i class="fas fa-tag"></i>
+        <i class="fas fa-shopping-cart"></i>
+        <i class="fas fa-gift"></i>
+      </div>
+      <div class="hero-badge">Desde 2010 sirviendo a nuestra comunidad</div>
+      <h2>Bienvenidos a <span>Tienda La Bendición</span></h2>
+      <p>Encuentra productos de primera necesidad, bebidas, golosinas, artículos para el hogar y mucho más, todo en un solo lugar.</p>
+      <div class="hero-buttons">
+        <a href="#catalogo" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> Ver Catálogo</a>
+        <a href="https://wa.me/50212345678" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Contáctanos</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-number" data-target="15">0</span><span class="stat-label">Años sirviendo</span></div>
+        <div class="stat"><span class="stat-number" data-target="500">0</span><span class="stat-label">Productos</span></div>
+        <div class="stat"><span class="stat-number" data-target="3000">0</span><span class="stat-label">Clientes felices</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Nosotros</span>
+        <h2 class="section-title">Conoce nuestra historia</h2>
+        <p class="section-desc">Un negocio familiar comprometido con nuestra comunidad desde 2010</p>
+      </div>
+      <div class="nosotros-grid">
+        <div class="nosotros-card reveal">
+          <div class="nosotros-img">
+            <img src="https://images.unsplash.com/photo-1559304822-0a70d4f6f3fd?w=600&q=80" alt="Tienda familiar" loading="lazy" />
+          </div>
+          <div class="nosotros-body">
+            <div class="nosotros-icon"><i class="fas fa-store-alt"></i></div>
+            <h3>¿Quiénes somos?</h3>
+            <p>Tienda La Bendición es un negocio familiar comprometido con brindar productos de calidad, excelente atención y precios accesibles para toda la comunidad.</p>
+          </div>
+        </div>
+        <div class="nosotros-card reveal">
+          <div class="nosotros-img">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" alt="Misión" loading="lazy" />
+          </div>
+          <div class="nosotros-body">
+            <div class="nosotros-icon"><i class="fas fa-bullseye"></i></div>
+            <h3>Misión</h3>
+            <p>Ofrecer productos esenciales con atención amable y precios justos para mejorar la calidad de vida de nuestra comunidad.</p>
+          </div>
+        </div>
+        <div class="nosotros-card reveal">
+          <div class="nosotros-img">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2924716?w=600&q=80" alt="Visión" loading="lazy" />
+          </div>
+          <div class="nosotros-body">
+            <div class="nosotros-icon"><i class="fas fa-eye"></i></div>
+            <h3>Visión</h3>
+            <p>Convertirnos en la tienda favorita de nuestra comunidad, reconocida por nuestra calidad, variedad y calidez humana.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogo" class="section bg-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Catálogo</span>
+        <h2 class="section-title">Explora nuestras categorías</h2>
+        <p class="section-desc">Haz clic en cualquier categoría para descubrir todos nuestros productos</p>
+      </div>
+      <div class="buscador-catalogo reveal">
+        <i class="fas fa-search"></i>
+        <input type="text" id="buscadorInput" placeholder="Buscar productos..." autocomplete="off" />
+      </div>
+      <div class="catalogo-categorias reveal" id="catalogoCategorias"></div>
+      <div class="catalogo-preview" id="catalogoPreview">
+        <div class="preview-top">
+          <div class="preview-header">
+            <div>
+              <h3 id="previewTitle">Golosinas y Snacks</h3>
+              <p id="previewSubtitle" class="preview-subtitle">15 productos disponibles</p>
+            </div>
+            <div class="preview-actions">
+              <span id="previewCount" class="preview-count">15 productos</span>
+              <button class="btn btn-primary" id="verTodasBtn">
+                <i class="fas fa-th"></i> Ver todo
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="preview-grid" id="previewGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ofertas" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Ofertas</span>
+        <h2 class="section-title">Ofertas de la Semana</h2>
+        <p class="section-desc">Aprovecha estos descuentos especiales, válidos hasta agotar existencias</p>
+      </div>
+      <div class="ofertas-grid">
+        <div class="oferta-card reveal" style="--bg: linear-gradient(135deg, #f4c542, #e89f3e);">
+          <div class="oferta-badge">-20%</div>
+          <div class="oferta-icon"><i class="fas fa-candy-cane"></i></div>
+          <h3>Combos de Golosinas</h3>
+          <p>Lleva 3 Tortrix + 2 Doritos por solo Q25</p>
+          <span class="oferta-precio">Q25.00</span>
+        </div>
+        <div class="oferta-card reveal" style="--bg: linear-gradient(135deg, #f4c542, #d4892e);">
+          <div class="oferta-badge">-15%</div>
+          <div class="oferta-icon"><i class="fas fa-wine-bottle"></i></div>
+          <h3>Promoción en Bebidas</h3>
+          <p>2 Gaseosas 2L por solo Q15</p>
+          <span class="oferta-precio">Q15.00</span>
+        </div>
+        <div class="oferta-card reveal" style="--bg: linear-gradient(135deg, #f4c542, #c47a1e);">
+          <div class="oferta-badge">10% OFF</div>
+          <div class="oferta-icon"><i class="fas fa-soap"></i></div>
+          <h3>Descuento en Limpieza</h3>
+          <p>10% de descuento en toda la línea de productos de limpieza</p>
+          <span class="oferta-precio">10% Dcto.</span>
+        </div>
+        <div class="oferta-card reveal" style="--bg: linear-gradient(135deg, #f4c542, #b06a0e);">
+          <div class="oferta-badge">-25%</div>
+          <div class="oferta-icon"><i class="fas fa-box"></i></div>
+          <h3>Combo Abarrotes</h3>
+          <p>Bolsa de arroz + frijol + aceite por Q20</p>
+          <span class="oferta-precio">Q20.00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">¿Por qué nosotros?</span>
+        <h2 class="section-title">¿Por qué elegirnos?</h2>
+        <p class="section-desc">Razones para hacer de La Bendición tu tienda de confianza</p>
+      </div>
+      <div class="elegirnos-grid">
+        <div class="elegirnos-item reveal">
+          <div class="elegirnos-icon"><i class="fas fa-smile"></i></div>
+          <h4>Atención amable</h4>
+          <p>Te recibimos siempre con una sonrisa</p>
+        </div>
+        <div class="elegirnos-item reveal">
+          <div class="elegirnos-icon"><i class="fas fa-apple-alt"></i></div>
+          <h4>Productos frescos</h4>
+          <p>Calidad garantizada en cada compra</p>
+        </div>
+        <div class="elegirnos-item reveal">
+          <div class="elegirnos-icon"><i class="fas fa-tags"></i></div>
+          <h4>Buenos precios</h4>
+          <p>Precios justos para tu economía</p>
+        </div>
+        <div class="elegirnos-item reveal">
+          <div class="elegirnos-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h4>Ubicación cercana</h4>
+          <p>Estamos a la vuelta de tu casa</p>
+        </div>
+        <div class="elegirnos-item reveal">
+          <div class="elegirnos-icon"><i class="fas fa-cubes"></i></div>
+          <h4>Gran variedad</h4>
+          <p>Más de 500 productos diferentes</p>
+        </div>
+        <div class="elegirnos-item reveal">
+          <div class="elegirnos-icon"><i class="fas fa-truck"></i></div>
+          <h4>Entrega rápida</h4>
+          <p>Despachos el mismo día</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="section contacto-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Contacto</span>
+        <h2 class="section-title">Estamos para servirte</h2>
+        <p class="section-desc">Visítanos o escríbenos, será un gusto atenderte</p>
+      </div>
+      <div class="contacto-grid">
+        <div class="contacto-card reveal">
+          <div class="contacto-icon"><i class="fas fa-phone-alt"></i></div>
+          <h3>Teléfono</h3>
+          <a href="tel:+50212345678">+502 1234 5678</a>
+        </div>
+        <div class="contacto-card reveal">
+          <div class="contacto-icon"><i class="fab fa-whatsapp"></i></div>
+          <h3>WhatsApp</h3>
+          <a href="https://wa.me/50212345678" target="_blank">+502 1234 5678</a>
+        </div>
+        <div class="contacto-card reveal">
+          <div class="contacto-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Dirección</h3>
+          <p>1a Calle, Zona 1, Ciudad</p>
+        </div>
+        <div class="contacto-card reveal">
+          <div class="contacto-icon"><i class="fas fa-clock"></i></div>
+          <h3>Horario</h3>
+          <p>Lun-Sáb 7:00 AM - 8:00 PM<br/>Dom 8:00 AM - 2:00 PM</p>
+        </div>
+      </div>
+      <div class="redes-sociales reveal">
+        <h3>Síguenos en redes sociales</h3>
+        <div class="redes-icons">
+          <a href="#" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/50212345678" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" target="_blank" class="social-link"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col reveal">
+          <div class="footer-logo">
+            <div class="footer-logo-icon"><i class="fas fa-store"></i></div>
+            <div>
+              <h3>Tienda <span>La Bendición</span></h3>
+              <p>Todo lo que necesitas en un solo lugar</p>
+            </div>
+          </div>
+          <p class="footer-desc">Somos una tienda familiar comprometida con brindar productos de calidad y atención excepcional a nuestra comunidad.</p>
+        </div>
+        <div class="footer-col reveal">
+          <h4>Contacto</h4>
+          <p><i class="fas fa-map-marker-alt"></i> 1a Calle, Zona 1, Ciudad</p>
+          <p><i class="fas fa-phone"></i> +502 1234 5678</p>
+          <p><i class="fab fa-whatsapp"></i> +502 1234 5678</p>
+        </div>
+        <div class="footer-col reveal">
+          <h4>Horarios</h4>
+          <p><i class="fas fa-clock"></i> Lun - Sáb: 7:00 AM - 8:00 PM</p>
+          <p><i class="fas fa-clock"></i> Domingo: 8:00 AM - 2:00 PM</p>
+        </div>
+        <div class="footer-col reveal">
+          <h4>Síguenos</h4>
+          <div class="footer-social">
+            <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/50212345678" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Tienda La Bendición. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      <div class="modal-header">
+        <h2 id="modalTitle">Categoría</h2>
+        <p id="modalSubtitle">Productos disponibles</p>
+        <div class="modal-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="modalSearch" placeholder="Buscar en esta categoría..." autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal-grid" id="modalGrid"></div>
+      <div class="modal-empty" id="modalEmpty">
+        <i class="fas fa-search"></i>
+        <p>No se encontraron productos</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+</html>
